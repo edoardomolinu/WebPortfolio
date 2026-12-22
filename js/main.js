@@ -586,9 +586,9 @@ function initAboutPageScroll() {
 
     const windowHeight = window.innerHeight;
 
-    // Calculate exact scroll distance needed for bottom of software line to reach bottom of photo:
+    // Calculate exact scroll distance needed for bottom of the last CV block to reach bottom of photo:
     const bioHeight = bioBlock ? bioBlock.offsetHeight : 120;
-    const targetItem = softwareBlock || (streamContent ? streamContent.lastElementChild : null);
+    const targetItem = (streamContent ? streamContent.lastElementChild : null) || softwareBlock;
     let streamDistToAlignLastItem = 0;
     if (streamContent && bioBlock && targetItem) {
       const bioBottom = getRelativeOffsetTop(bioBlock, streamContent) + bioBlock.offsetHeight;
